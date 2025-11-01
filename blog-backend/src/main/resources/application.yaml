@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: blog-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/blog-project?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    show-sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  security:
+    jwt:
+      secret: your-secret-key-change-this-in-production-make-it-at-least-256-bits
+      expiration: 86400000  # 24 hours in milliseconds
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+logging:
+  level:
+    com.blog: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
